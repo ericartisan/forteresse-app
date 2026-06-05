@@ -1,0 +1,109 @@
+═══════════════════════════════════════════════════════
+  GUIDE MINI APP — ÉTAPE PAR ÉTAPE (sans coder)
+═══════════════════════════════════════════════════════
+
+PARTIE A — CRÉER UN COMPTE GITHUB (5 min)
+─────────────────────────────────────────
+1. Ouvre ton navigateur (Chrome, Edge…)
+2. Va sur : https://github.com
+3. Clique "Sign up" (S'inscrire)
+4. Choisis un nom d'utilisateur (ex: josem-forteresse)
+   → NOTE-LE, tu en auras besoin pour l'URL !
+5. Valide ton email si GitHub te le demande
+
+
+PARTIE B — METTRE LA MINI APP EN LIGNE (10 min)
+─────────────────────────────────────────
+6. Une fois connecté sur GitHub, clique le "+" en haut à droite
+7. Clique "New repository" (Nouveau dépôt)
+
+8. Remplis :
+   - Repository name : forteresse-app
+   - Coche "Public" (obligatoire pour gratuit)
+   - NE coche PAS les cases README / .gitignore
+   - Clique le bouton vert "Create repository"
+
+9. Sur la page qui s'ouvre, clique "uploading an existing file"
+
+10. Ouvre sur ton PC ce dossier :
+    C:\Users\Josem\Documents\ForteresseBot\webapp
+
+11. Glisse-dépose le fichier index.html dans la zone GitHub
+    (un seul fichier : index.html)
+
+12. En bas, clique "Commit changes" (bouton vert)
+
+13. Active le site web :
+    - Menu gauche : clique "Settings"
+    - Menu gauche : clique "Pages"
+    - Sous "Build and deployment" :
+      Source = "Deploy from a branch"
+      Branch = "main"  et dossier "/ (root)"
+    - Clique "Save"
+
+14. Attends 1 à 3 minutes. Rafraîchis la page Pages.
+    Tu verras un lien vert du type :
+    https://TON-NOM.github.io/forteresse-app/
+
+    → COPIE CE LIEN ENTIER (Ctrl+C)
+
+
+PARTIE C — CONFIGURER LE BOT (2 min)
+─────────────────────────────────────────
+15. Ouvre VS Code (ou Bloc-notes)
+
+16. Ouvre le fichier :
+    C:\Users\Josem\Documents\ForteresseBot\bot.py
+
+17. Cherche la ligne (vers le début) :
+    WEBAPP_URL = ""
+
+18. Remplace par ton lien, entre guillemets, exemple :
+    WEBAPP_URL = "https://josem-forteresse.github.io/forteresse-app/"
+
+    ⚠️ Le lien DOIT finir par /
+    ⚠️ Garde les guillemets " "
+
+19. Fichier → Enregistrer (Ctrl+S)
+
+
+PARTIE D — LANCER LE BOT (1 min)
+─────────────────────────────────────────
+20. Double-clic sur :
+    C:\Users\Josem\Documents\ForteresseBot\demarrer.bat
+
+21. Laisse la fenêtre noire OUVERTE
+
+
+PARTIE E — TESTER SUR TELEGRAM (2 min)
+─────────────────────────────────────────
+22. Ouvre Telegram → ton bot Forteresse
+
+23. Envoie : /start
+
+24. Tape le code : CLIENT1
+
+25. Tu dois voir le bouton :
+    🛸 Mini App — Commander
+
+26. Clique dessus → la mini app s'ouvre dans Telegram !
+
+27. Choisis des produits → adresse → Sceller l'invocation
+
+
+═══════════════════════════════════════════════════════
+  PROBLÈMES FRÉQUENTS
+═══════════════════════════════════════════════════════
+
+• Le bouton Mini App n'apparaît pas
+  → WEBAPP_URL est vide ou mal copié dans bot.py
+  → Relance demarrer.bat après avoir enregistré bot.py
+
+• Page GitHub "404"
+  → Attends 5 min, vérifie que index.html est bien uploadé
+  → Vérifie que Pages est activé (Partie B étape 13)
+
+• La mini app s'ouvre mais rien ne se passe à la validation
+  → Le bot (demarrer.bat) doit tourner en même temps
+
+• Besoin d'aide : envoie une capture de l'étape où tu bloques
